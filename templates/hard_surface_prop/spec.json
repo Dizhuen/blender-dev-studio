@@ -1,0 +1,12 @@
+{
+  "asset": "hard_surface_prop",
+  "category": "hard_surface_prop",
+  "target_dimensions_m": [0.85, 0.56, 0.50],
+  "dimension_tolerance_ratio": 0.15,
+  "pivot_rule": "bottom_center",
+  "max_tris": 8000,
+  "allow_open_shells": false,
+  "allow_tiling_uvs": false,
+  "require_rig": false,
+  "export_formats": ["glb"]
+}

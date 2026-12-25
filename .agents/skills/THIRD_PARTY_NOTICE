@@ -1,0 +1,19 @@
+Third-Party Agent Skills Notice
+===============================
+
+This directory (.agents/skills/) contains vendored open-source Agent Skills under the MIT License:
+
+1. EL4CTEO/blender-skills
+   - Repository: https://github.com/EL4CTEO/blender-skills
+   - Commit: 04fbfe6f4e93a9c9df623144e4ba64e43645a58b
+   - License: MIT (Copyright (c) 2026 EL4CTEO)
+   - Included skills (28): all blender-* directories
+
+2. digitalkeed/blender-agent-skills
+   - Repository: https://github.com/digitalkeed/blender-agent-skills
+   - Commit: 98ce7f7d4d5b9eea79782736cf08e671e0a7e87c
+   - License: MIT (Copyright (c) 2026 Leart Raka)
+   - Included skills (3): 3d-lighting, 3d-composition, 3d-review
+   - Excluded: gallery/ (excluded from MIT by upstream gallery/NOTICE.md)
+
+All custom studio skills (router, studio-*) are original to Dizhuen/blender-dev-studio.

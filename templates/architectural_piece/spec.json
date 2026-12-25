@@ -1,0 +1,12 @@
+{
+  "asset": "architectural_piece",
+  "category": "architectural_piece",
+  "target_dimensions_m": [2.12, 0.58, 3.00],
+  "dimension_tolerance_ratio": 0.15,
+  "pivot_rule": "bottom_center",
+  "max_tris": 6000,
+  "allow_open_shells": false,
+  "allow_tiling_uvs": false,
+  "require_rig": false,
+  "export_formats": ["glb"]
+}

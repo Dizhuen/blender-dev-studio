@@ -1,0 +1,64 @@
+name: Blender 5.3.1 CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify-and-inspect:
+    name: Static Checks, Headless Tests & 8-View Template Inspection
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run static project & 36-skills checks
+        run: python3 tools/check_project.py
+
+      - name: Cache Blender 5.3.1 Linux x64 binary
+        uses: actions/cache@v4
+        with:
+          path: .blender/5.3.1
+          key: blender-5.3.1-linux-x64-v1
+
+      - name: Setup Blender 5.3.1
+        run: bash tools/setup_blender.sh
+
+      - name: Verify live bpy_docs.py offline introspection
+        run: |
+          python3 tools/bpy_docs.py type ShaderNodeBsdfPrincipled | head -n 25
+          python3 tools/bpy_docs.py op export_scene.gltf | head -n 20
+
+      - name: Run headless Blender unit tests
+        run: timeout 120 python3 tools/run_blender.py tests/run_blender_tests.py
+
+      - name: Build, Audit & Render 8-View Contact Sheets for All 4 Templates
+        run: |
+          mkdir -p ci_artifacts
+          for tmpl in hard_surface_prop stylized_character environment_asset architectural_piece; do
+            echo "=== Building & inspecting template: ${tmpl} ==="
+            timeout 120 python3 tools/run_blender.py "templates/${tmpl}/build.py" -- --out "ci_artifacts/${tmpl}"
+            timeout 180 python3 tools/run_blender.py tools/render_inspect.py \
+              --blend "ci_artifacts/${tmpl}/asset.blend" \
+              -- --out "ci_artifacts/${tmpl}" \
+                 --spec "templates/${tmpl}/spec.json" \
+                 --asset "${tmpl}" \
+                 --tile-size 256 \
+                 --samples 8 \
+                 --hero-samples 12 \
+                 --require-pass
+          done
+
+      - name: Upload Contact Sheets, Audits & GLB Models
+        uses: actions/upload-artifact@v4
+        with:
+          name: blender-template-inspection-packs
+          path: |
+            ci_artifacts/*/contact_sheet.png
+            ci_artifacts/*/mesh_audit.json
+            ci_artifacts/*/asset.glb

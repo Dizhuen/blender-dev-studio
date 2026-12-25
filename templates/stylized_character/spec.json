@@ -1,0 +1,12 @@
+{
+  "asset": "stylized_character",
+  "category": "stylized_character",
+  "target_dimensions_m": [0.80, 0.35, 1.50],
+  "dimension_tolerance_ratio": 0.20,
+  "pivot_rule": "bottom_center",
+  "max_tris": 15000,
+  "allow_open_shells": false,
+  "allow_tiling_uvs": false,
+  "require_rig": true,
+  "export_formats": ["glb"]
+}

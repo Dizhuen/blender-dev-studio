@@ -1,0 +1,12 @@
+{
+  "asset": "environment_asset",
+  "category": "environment_asset",
+  "target_dimensions_m": [1.75, 1.35, 1.05],
+  "dimension_tolerance_ratio": 0.25,
+  "pivot_rule": "bottom_center",
+  "max_tris": 6000,
+  "allow_open_shells": false,
+  "allow_tiling_uvs": false,
+  "require_rig": false,
+  "export_formats": ["glb"]
+}
