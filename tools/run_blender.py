@@ -36,18 +36,22 @@ def find_blender() -> str:
 
 
 def main() -> int:
+    raw_argv = sys.argv[1:]
+    if "--" in raw_argv:
+        sep = raw_argv.index("--")
+        wrapper_argv = raw_argv[:sep]
+        extra = raw_argv[sep + 1 :]
+    else:
+        wrapper_argv = raw_argv
+        extra = []
+
     parser = argparse.ArgumentParser(
         description="Run a Python script inside headless Blender with safe CLI ordering."
     )
     parser.add_argument("script", help="Path to Python script to execute in Blender")
     parser.add_argument("--blend", default=None, help="Optional .blend file to open before running script")
     parser.add_argument("--timeout", type=int, default=300, help="Subprocess timeout in seconds")
-    parser.add_argument(
-        "script_args",
-        nargs=argparse.REMAINDER,
-        help="Arguments forwarded to the script after '--'",
-    )
-    args = parser.parse_args()
+    args = parser.parse_args(wrapper_argv)
 
     blender_bin = find_blender()
     script_path = Path(args.script).resolve()
@@ -72,9 +76,6 @@ def main() -> int:
 
     cmd.extend(["-P", str(script_path)])
 
-    extra = list(args.script_args)
-    if extra and extra[0] == "--":
-        extra = extra[1:]
     if extra:
         cmd.append("--")
         cmd.extend(extra)
